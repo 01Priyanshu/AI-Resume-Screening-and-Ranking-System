@@ -1,0 +1,33 @@
+{
+  "dataset_type": "Synthetic recruitment profiles",
+  "total_profiles": 100000,
+  "seed": 42,
+  "job_families": 8,
+  "canonical_skills": 40,
+  "role_distribution": {
+    "Data Analyst": 12500,
+    "BI Analyst": 12500,
+    "Data Scientist": 12500,
+    "Data Engineer": 12500,
+    "ML Engineer": 12500,
+    "Backend Engineer": 12500,
+    "QA Engineer": 12500,
+    "NLP Engineer": 12500
+  },
+  "scenario_distribution": {
+    "partial_match": 34812,
+    "keyword_only": 20030,
+    "strong_match": 45158
+  },
+  "relevance_distribution": {
+    "1": 34812,
+    "0": 20030,
+    "3": 45158
+  },
+  "generation_seconds": 2.8942,
+  "profiles_per_second": 34551.33,
+  "file_size_mib": 77.24,
+  "sha256": "3b559daa24fa34f875b4689aaa3a388852b991986600bb2baa4ce2cfe4ba6dd2",
+  "personal_information": false,
+  "intended_use": "Controlled retrieval evaluation only. Not intended for real hiring decisions."
+}

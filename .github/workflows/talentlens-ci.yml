@@ -1,0 +1,154 @@
+name: TalentLens V2 CI
+
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-and-tests:
+    name: Python Quality and Automated Tests
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Configure Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-v2.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install \
+            --requirement requirements-v2.txt
+
+      - name: Validate dependencies
+        run: python -m pip check
+
+      - name: Run Ruff
+        run: |
+          ruff check --no-cache \
+            talent_v2/ tests_v2/
+
+      - name: Run automated tests
+        run: |
+          python -m pytest \
+            tests_v2/ \
+            -q \
+            -p no:cacheprovider
+
+  container-validation:
+    name: Docker Build and Runtime Validation
+
+    needs: quality-and-tests
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Build production image
+        run: |
+          docker build \
+            -f Dockerfile.talentlens \
+            -t talentlens:v2 .
+
+      - name: Validate runtime dependencies
+        run: |
+          docker run --rm \
+            talentlens:v2 \
+            python -m pip check
+
+      - name: Verify non-root execution
+        run: |
+          docker run --rm \
+            talentlens:v2 \
+            python -c "import os; assert os.getuid() == 10001"
+
+      - name: Start runtime container
+        run: |
+          docker run -d \
+            --name talentlens-smoke \
+            --read-only \
+            --tmpfs /tmp \
+            --cap-drop ALL \
+            --security-opt no-new-privileges:true \
+            -p 127.0.0.1:8766:8766 \
+            talentlens:v2
+
+      - name: Validate runtime endpoints
+        run: |
+          ready=0
+
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent \
+              http://127.0.0.1:8766/ > /dev/null; then
+              ready=1
+              break
+            fi
+
+            sleep 2
+          done
+
+          test "$ready" -eq 1
+
+          curl --fail --silent \
+            http://127.0.0.1:8766/dashboard \
+            -o /tmp/talentlens-dashboard.html
+
+          grep -qi "TalentLens" \
+            /tmp/talentlens-dashboard.html
+
+          curl --fail --silent \
+            http://127.0.0.1:8766/openapi.json \
+            -o /tmp/talentlens-openapi.json
+
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          schema = json.loads(
+              Path("/tmp/talentlens-openapi.json").read_text()
+          )
+
+          required = {
+              "/api/health",
+              "/api/overview",
+              "/api/search",
+              "/api/profiles",
+          }
+
+          assert required <= set(schema["paths"])
+
+          print("API contract validation passed.")
+          PY
+
+          echo "Dashboard and API smoke tests passed."
+
+      - name: Collect container logs
+        if: always()
+        run: docker logs talentlens-smoke || true
+
+      - name: Clean up container
+        if: always()
+        run: docker rm -f talentlens-smoke || true

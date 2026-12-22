@@ -1,0 +1,33 @@
+services:
+  talentlens:
+    image: talentlens:v2
+
+    container_name: talentlens-v2
+
+    build:
+      context: .
+      dockerfile: Dockerfile.talentlens
+
+    ports:
+      - "127.0.0.1:8766:8766"
+
+    volumes:
+      - ./data/talent_v2:/app/data/talent_v2:ro
+      - ./reports/talent_v2:/app/reports/talent_v2:ro
+
+    read_only: true
+
+    tmpfs:
+      - /tmp
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    restart: unless-stopped
+
+    environment:
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"

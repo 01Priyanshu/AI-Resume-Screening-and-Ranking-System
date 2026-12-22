@@ -1,0 +1,69 @@
+# Stage 1: Build React dashboard
+
+FROM node:22-bookworm-slim AS frontend
+
+WORKDIR /frontend
+
+COPY talentlens-ui/package.json \
+     talentlens-ui/package-lock.json ./
+
+RUN npm ci
+
+COPY talentlens-ui/ ./
+
+RUN npm run build
+
+
+# Stage 2: Python runtime
+
+FROM python:3.12-slim AS runtime
+
+LABEL org.opencontainers.image.title="TalentLens"
+LABEL org.opencontainers.image.description="Evidence-based retrieval and analytics demonstration"
+LABEL org.opencontainers.image.version="2.0.0"
+LABEL org.opencontainers.image.authors="Priyanshu Patra"
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    HOME=/home/talentlens
+
+WORKDIR /app
+
+RUN groupadd --gid 10001 talentlens \
+    && useradd --uid 10001 \
+        --gid 10001 \
+        --create-home talentlens
+
+COPY requirements-v2.txt ./
+
+RUN python -m pip install \
+    --requirement requirements-v2.txt \
+    && python -m pip check
+
+COPY --chown=10001:10001 talent_v2/ ./talent_v2/
+
+COPY --from=frontend --chown=10001:10001 \
+    /frontend/dist ./talentlens-ui/dist
+
+RUN mkdir -p /app/data/talent_v2 \
+    /app/reports/talent_v2 \
+    && chown -R 10001:10001 \
+        /app/data \
+        /app/reports
+
+USER 10001:10001
+
+EXPOSE 8766
+
+HEALTHCHECK \
+    --interval=30s \
+    --timeout=5s \
+    --start-period=15s \
+    --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8766/', timeout=4)" || exit 1
+
+CMD ["python", "-m", "uvicorn", \
+     "talent_v2.web:app", \
+     "--host", "0.0.0.0", \
+     "--port", "8766"]
