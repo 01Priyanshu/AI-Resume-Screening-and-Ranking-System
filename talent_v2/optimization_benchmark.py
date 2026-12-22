@@ -1,4 +1,4 @@
-"""Evaluate two-stage retrieval speed and ranking quality."""
+﻿"""Evaluate two-stage retrieval speed and ranking quality."""
 
 import argparse
 import json
@@ -79,7 +79,7 @@ def run_benchmark(
         precision_values = []
         overlap_values = []
 
-        def retrieve(query):
+        def retrieve(query, pool_size=pool_size):
             if pool_size is None:
                 return index.rank(
                     query,

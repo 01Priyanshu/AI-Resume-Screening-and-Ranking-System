@@ -256,10 +256,10 @@ def counterfactual_evaluation(
         base_text = profile["text"]
 
         variants = (
-            "Synthetic name: Alex Morgan\n"
-            "Pronouns: he/him\n",
-            "Synthetic name: Taylor Jordan\n"
-            "Pronouns: she/her\n",
+            ("Synthetic name: Alex Morgan\n"
+            "Pronouns: he/him\n"),
+            ("Synthetic name: Taylor Jordan\n"
+            "Pronouns: she/her\n"),
         )
 
         evidence_sets = []
