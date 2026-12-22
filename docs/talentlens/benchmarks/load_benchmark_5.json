@@ -1,0 +1,106 @@
+{
+  "platform": "TalentLens V2",
+  "environment": "Local synthetic demonstration",
+  "concurrent_workers": 5,
+  "requests_per_worker": 8,
+  "workload_count": 8,
+  "total_requests": 40,
+  "successful_requests": 40,
+  "failed_requests": 0,
+  "success_rate_pct": 100.0,
+  "total_runtime_seconds": 0.3911,
+  "requests_per_second": 102.2868,
+  "successful_requests_per_second": 102.2868,
+  "status_counts": {
+    "200": 40
+  },
+  "successful_request_latency": {
+    "mean_ms": 38.34,
+    "median_ms": 13.07,
+    "p95_ms": 162.062,
+    "p99_ms": 176.665,
+    "maximum_ms": 180.417
+  },
+  "per_endpoint": {
+    "/api/overview": {
+      "requests": 5,
+      "successful": 5,
+      "success_rate_pct": 100.0,
+      "mean_ms": 32.469,
+      "median_ms": 19.941,
+      "p95_ms": 58.84,
+      "p99_ms": 59.644,
+      "maximum_ms": 59.845
+    },
+    "/api/roles": {
+      "requests": 5,
+      "successful": 5,
+      "success_rate_pct": 100.0,
+      "mean_ms": 23.111,
+      "median_ms": 6.858,
+      "p95_ms": 51.197,
+      "p99_ms": 52.793,
+      "maximum_ms": 53.192
+    },
+    "/api/scenarios": {
+      "requests": 5,
+      "successful": 5,
+      "success_rate_pct": 100.0,
+      "mean_ms": 16.606,
+      "median_ms": 7.504,
+      "p95_ms": 44.688,
+      "p99_ms": 51.715,
+      "maximum_ms": 53.471
+    },
+    "/api/skills": {
+      "requests": 5,
+      "successful": 5,
+      "success_rate_pct": 100.0,
+      "mean_ms": 35.245,
+      "median_ms": 27.256,
+      "p95_ms": 64.075,
+      "p99_ms": 71.311,
+      "maximum_ms": 73.12
+    },
+    "/api/profiles?limit=20": {
+      "requests": 5,
+      "successful": 5,
+      "success_rate_pct": 100.0,
+      "mean_ms": 21.495,
+      "median_ms": 12.655,
+      "p95_ms": 46.909,
+      "p99_ms": 53.113,
+      "maximum_ms": 54.664
+    },
+    "/api/profiles/CAND-0000001": {
+      "requests": 5,
+      "successful": 5,
+      "success_rate_pct": 100.0,
+      "mean_ms": 8.587,
+      "median_ms": 8.735,
+      "p95_ms": 12.277,
+      "p99_ms": 12.443,
+      "maximum_ms": 12.485
+    },
+    "/api/reports/ranking": {
+      "requests": 5,
+      "successful": 5,
+      "success_rate_pct": 100.0,
+      "mean_ms": 7.054,
+      "median_ms": 7.136,
+      "p95_ms": 7.624,
+      "p99_ms": 7.684,
+      "maximum_ms": 7.699
+    },
+    "/api/search": {
+      "requests": 5,
+      "successful": 5,
+      "success_rate_pct": 100.0,
+      "mean_ms": 162.154,
+      "median_ms": 161.602,
+      "p95_ms": 178.493,
+      "p99_ms": 180.032,
+      "maximum_ms": 180.417
+    }
+  }
+}

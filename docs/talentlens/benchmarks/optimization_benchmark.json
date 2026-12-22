@@ -1,0 +1,53 @@
+{
+  "dataset_type": "Synthetic retrieval corpus",
+  "profiles": 100000,
+  "queries": 24,
+  "repeats": 5,
+  "results": {
+    "full_hybrid": {
+      "pool_size": null,
+      "ndcg_at_10": 0.956115,
+      "precision_at_10": 1.0,
+      "baseline_result_overlap": 1.0,
+      "median_latency_ms": 29.6833,
+      "speedup": 1.0,
+      "ndcg_difference": 0.0
+    },
+    "two_stage_100": {
+      "pool_size": 100,
+      "ndcg_at_10": 0.972702,
+      "precision_at_10": 1.0,
+      "baseline_result_overlap": 0.0375,
+      "median_latency_ms": 4.3358,
+      "speedup": 6.8461,
+      "ndcg_difference": 0.016587
+    },
+    "two_stage_500": {
+      "pool_size": 500,
+      "ndcg_at_10": 0.967333,
+      "precision_at_10": 1.0,
+      "baseline_result_overlap": 0.1375,
+      "median_latency_ms": 4.8126,
+      "speedup": 6.1678,
+      "ndcg_difference": 0.011218
+    },
+    "two_stage_1000": {
+      "pool_size": 1000,
+      "ndcg_at_10": 0.964976,
+      "precision_at_10": 1.0,
+      "baseline_result_overlap": 0.275,
+      "median_latency_ms": 4.9451,
+      "speedup": 6.0026,
+      "ndcg_difference": 0.008861
+    },
+    "two_stage_2000": {
+      "pool_size": 2000,
+      "ndcg_at_10": 0.968551,
+      "precision_at_10": 1.0,
+      "baseline_result_overlap": 0.491667,
+      "median_latency_ms": 5.1063,
+      "speedup": 5.8131,
+      "ndcg_difference": 0.012436
+    }
+  }
+}

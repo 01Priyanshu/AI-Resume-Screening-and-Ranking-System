@@ -1,0 +1,12 @@
+{
+  "dataset_type": "Synthetic candidate corpus",
+  "source_profiles": 100000,
+  "feature_profiles": 100000,
+  "warehouse_profiles": 100000,
+  "job_families": 8,
+  "skill_annotations": 564721,
+  "identifier_reconciliation": true,
+  "ingestion_seconds": 1.277,
+  "profiles_per_second": 78310.11,
+  "warehouse_size_mib": 18.7617
+}

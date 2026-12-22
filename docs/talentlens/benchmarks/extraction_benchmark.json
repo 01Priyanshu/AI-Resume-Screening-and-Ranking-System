@@ -1,0 +1,29 @@
+{
+  "dataset_type": "Synthetic annotated candidate profiles",
+  "profiles_processed": 100000,
+  "execution_seconds": 37.6855,
+  "profiles_per_second": 2653.54,
+  "keyword_baseline": {
+    "true_positives": 564721,
+    "false_positives": 210446,
+    "false_negatives": 0,
+    "precision": 0.728515,
+    "recall": 1.0,
+    "f1": 0.842938,
+    "exact_match_rate": 0.44789
+  },
+  "evidence_aware_extraction": {
+    "true_positives": 564721,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "exact_match_rate": 1.0
+  },
+  "false_positive_reduction_pct": 100.0,
+  "f1_relative_improvement_pct": 18.6327,
+  "input_size_mib": 77.2423,
+  "feature_file_size_mib": 0.9738,
+  "evaluation_scope": "Controlled template-generated corpus. Not independently annotated resumes."
+}

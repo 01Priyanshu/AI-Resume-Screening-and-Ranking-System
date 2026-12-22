@@ -1,0 +1,299 @@
+{
+  "challenge_evaluation": {
+    "total_cases": 16,
+    "exact_matches": 12,
+    "keyword_baseline": {
+      "true_positives": 12,
+      "false_positives": 11,
+      "false_negatives": 0,
+      "precision": 0.521739,
+      "recall": 1.0,
+      "f1": 0.685714
+    },
+    "evidence_extraction": {
+      "true_positives": 10,
+      "false_positives": 2,
+      "false_negatives": 2,
+      "precision": 0.833333,
+      "recall": 0.833333,
+      "f1": 0.833333
+    },
+    "cases": [
+      {
+        "case": "standard_experience",
+        "expected": [
+          "FastAPI",
+          "Python"
+        ],
+        "keyword_prediction": [
+          "FastAPI",
+          "Python"
+        ],
+        "evidence_prediction": [
+          "FastAPI",
+          "Python"
+        ],
+        "exact_match": true,
+        "false_positive_skills": [],
+        "missed_skills": []
+      },
+      {
+        "case": "alias_normalization",
+        "expected": [
+          "PostgreSQL",
+          "Power BI"
+        ],
+        "keyword_prediction": [
+          "PostgreSQL",
+          "Power BI"
+        ],
+        "evidence_prediction": [
+          "PostgreSQL",
+          "Power BI"
+        ],
+        "exact_match": true,
+        "false_positive_skills": [],
+        "missed_skills": []
+      },
+      {
+        "case": "learning_goal",
+        "expected": [
+          "Python"
+        ],
+        "keyword_prediction": [
+          "PyTorch",
+          "Python"
+        ],
+        "evidence_prediction": [
+          "Python"
+        ],
+        "exact_match": true,
+        "false_positive_skills": [],
+        "missed_skills": []
+      },
+      {
+        "case": "negative_statement",
+        "expected": [],
+        "keyword_prediction": [
+          "Kubernetes"
+        ],
+        "evidence_prediction": [],
+        "exact_match": true,
+        "false_positive_skills": [],
+        "missed_skills": []
+      },
+      {
+        "case": "mixed_positive_negative",
+        "expected": [
+          "Python"
+        ],
+        "keyword_prediction": [
+          "Docker",
+          "Python"
+        ],
+        "evidence_prediction": [],
+        "exact_match": false,
+        "false_positive_skills": [],
+        "missed_skills": [
+          "Python"
+        ]
+      },
+      {
+        "case": "coursework_only",
+        "expected": [],
+        "keyword_prediction": [
+          "TensorFlow"
+        ],
+        "evidence_prediction": [],
+        "exact_match": true,
+        "false_positive_skills": [],
+        "missed_skills": []
+      },
+      {
+        "case": "unsupported_heading",
+        "expected": [
+          "SQL"
+        ],
+        "keyword_prediction": [
+          "SQL"
+        ],
+        "evidence_prediction": [],
+        "exact_match": false,
+        "false_positive_skills": [],
+        "missed_skills": [
+          "SQL"
+        ]
+      },
+      {
+        "case": "keyword_boundary",
+        "expected": [
+          "JavaScript"
+        ],
+        "keyword_prediction": [
+          "JavaScript"
+        ],
+        "evidence_prediction": [
+          "JavaScript"
+        ],
+        "exact_match": true,
+        "false_positive_skills": [],
+        "missed_skills": []
+      },
+      {
+        "case": "self_reported_skills",
+        "expected": [],
+        "keyword_prediction": [
+          "Docker",
+          "Python",
+          "SQL"
+        ],
+        "evidence_prediction": [],
+        "exact_match": true,
+        "false_positive_skills": [],
+        "missed_skills": []
+      },
+      {
+        "case": "mixed_sections",
+        "expected": [
+          "Python"
+        ],
+        "keyword_prediction": [
+          "Docker",
+          "Kubernetes",
+          "Python"
+        ],
+        "evidence_prediction": [
+          "Python"
+        ],
+        "exact_match": true,
+        "false_positive_skills": [],
+        "missed_skills": []
+      },
+      {
+        "case": "observational_exposure",
+        "expected": [],
+        "keyword_prediction": [
+          "PyTorch"
+        ],
+        "evidence_prediction": [
+          "PyTorch"
+        ],
+        "exact_match": false,
+        "false_positive_skills": [
+          "PyTorch"
+        ],
+        "missed_skills": []
+      },
+      {
+        "case": "negation_variant",
+        "expected": [],
+        "keyword_prediction": [],
+        "evidence_prediction": [],
+        "exact_match": true,
+        "false_positive_skills": [],
+        "missed_skills": []
+      },
+      {
+        "case": "multiple_evidence_lines",
+        "expected": [
+          "Pandas",
+          "Tableau"
+        ],
+        "keyword_prediction": [
+          "Pandas",
+          "Tableau"
+        ],
+        "evidence_prediction": [
+          "Pandas",
+          "Tableau"
+        ],
+        "exact_match": true,
+        "false_positive_skills": [],
+        "missed_skills": []
+      },
+      {
+        "case": "nontechnical_document",
+        "expected": [],
+        "keyword_prediction": [],
+        "evidence_prediction": [],
+        "exact_match": true,
+        "false_positive_skills": [],
+        "missed_skills": []
+      },
+      {
+        "case": "abbreviated_skill",
+        "expected": [
+          "Kubernetes"
+        ],
+        "keyword_prediction": [
+          "Kubernetes"
+        ],
+        "evidence_prediction": [
+          "Kubernetes"
+        ],
+        "exact_match": true,
+        "false_positive_skills": [],
+        "missed_skills": []
+      },
+      {
+        "case": "future_intention",
+        "expected": [],
+        "keyword_prediction": [
+          "Airflow"
+        ],
+        "evidence_prediction": [
+          "Airflow"
+        ],
+        "exact_match": false,
+        "false_positive_skills": [
+          "Airflow"
+        ],
+        "missed_skills": []
+      }
+    ]
+  },
+  "counterfactual_evaluation": {
+    "paired_synthetic_profiles": 200,
+    "profile_variants": 400,
+    "extraction_invariance_rate": 1.0,
+    "retrieval_score_invariance": {
+      "keyword": {
+        "pairs": 200,
+        "unchanged_scores": 200,
+        "score_invariance_rate": 1.0,
+        "maximum_absolute_score_difference": 0.0
+      },
+      "tfidf": {
+        "pairs": 200,
+        "unchanged_scores": 200,
+        "score_invariance_rate": 1.0,
+        "maximum_absolute_score_difference": 0.0
+      },
+      "bm25": {
+        "pairs": 200,
+        "unchanged_scores": 200,
+        "score_invariance_rate": 1.0,
+        "maximum_absolute_score_difference": 0.0
+      },
+      "lsa": {
+        "pairs": 200,
+        "unchanged_scores": 1,
+        "score_invariance_rate": 0.005,
+        "maximum_absolute_score_difference": 7.2e-07
+      },
+      "evidence": {
+        "pairs": 200,
+        "unchanged_scores": 200,
+        "score_invariance_rate": 1.0,
+        "maximum_absolute_score_difference": 0.0
+      },
+      "hybrid": {
+        "pairs": 200,
+        "unchanged_scores": 200,
+        "score_invariance_rate": 1.0,
+        "maximum_absolute_score_difference": 0.0
+      }
+    },
+    "limitation": "A joint fictional-name and pronoun perturbation test. Does not establish fairness across real demographic groups or measure real hiring outcomes."
+  }
+}
