@@ -14,49 +14,49 @@ from talent_v2.taxonomy import JOB_ROLES
 
 QUERY_VARIANTS = {
     "Data Analyst": (
-        "Python SQL Excel reporting and "
-        "statistical analysis data validation",
-        "Data visualization with Pandas, "
-        "structured query language and Excel",
+        ("Python SQL Excel reporting and "
+        "statistical analysis data validation"),
+        ("Data visualization with Pandas, "
+        "structured query language and Excel"),
     ),
     "BI Analyst": (
         "Power BI Tableau DAX reporting SQL",
-        "Business intelligence dashboards "
-        "Excel PowerBI data warehouse",
+        ("Business intelligence dashboards "
+        "Excel PowerBI data warehouse"),
     ),
     "Data Scientist": (
-        "Python machine learning statistics "
-        "scikit-learn forecasting",
-        "Predictive forecasting with sklearn "
-        "Pandas NumPy and SQL",
+        ("Python machine learning statistics "
+        "scikit-learn forecasting"),
+        ("Predictive forecasting with sklearn "
+        "Pandas NumPy and SQL"),
     ),
     "Data Engineer": (
         "ETL Python Spark Airflow PostgreSQL",
-        "PySpark data pipelines, Postgres "
-        "data warehouse and data validation",
+        ("PySpark data pipelines, Postgres "
+        "data warehouse and data validation"),
     ),
     "ML Engineer": (
-        "Machine learning PyTorch Docker "
-        "FastAPI Kubernetes CI/CD",
-        "Deploy ML modeling with containers "
-        "K8s PyTorch and continuous integration",
+        ("Machine learning PyTorch Docker "
+        "FastAPI Kubernetes CI/CD"),
+        ("Deploy ML modeling with containers "
+        "K8s PyTorch and continuous integration"),
     ),
     "Backend Engineer": (
         "Python REST API PostgreSQL Docker Git",
-        "Java FastAPI RESTful services "
-        "Postgres containerization",
+        ("Java FastAPI RESTful services "
+        "Postgres containerization"),
     ),
     "QA Engineer": (
-        "Python pytest Selenium automated testing "
-        "SQL data quality",
-        "Software testing data validation "
-        "continuous integration Selenium",
+        ("Python pytest Selenium automated testing "
+        "SQL data quality"),
+        ("Software testing data validation "
+        "continuous integration Selenium"),
     ),
     "NLP Engineer": (
-        "Natural language processing transformers "
-        "PyTorch text embeddings",
-        "Information retrieval, semantic embeddings "
-        "transformer models Python",
+        ("Natural language processing transformers "
+        "PyTorch text embeddings"),
+        ("Information retrieval, semantic embeddings "
+        "transformer models Python"),
     ),
 }
 
