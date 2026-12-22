@@ -1,0 +1,17 @@
+numpy
+pandas
+pyarrow
+duckdb
+psycopg[binary]
+scikit-learn
+rank-bm25
+joblib
+pypdf
+python-docx
+fastapi
+uvicorn
+httpx
+python-multipart
+pytest
+pytest-cov
+ruff
